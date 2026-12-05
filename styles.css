@@ -253,18 +253,25 @@ body.vfx-body {
 }
 
 .vfx-menu-wrapper {
-  display: none !important;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 1199px) {
+  .vfx-menu-wrapper {
+    display: none !important;
+  }
 }
 
 .vfx-nav-menu {
   display: flex;
   list-style: none;
-  gap: 32px;
+  gap: 20px;
 }
 
 .vfx-nav-link {
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--dneg-grey-03);
   text-transform: uppercase;
@@ -6678,6 +6685,7 @@ html, body {
   border: 1px solid var(--dneg-grey-03) !important;
   border-top: 4px solid var(--dneg-coral) !important;
   border-radius: 18px !important;
+  padding: 32px 26px !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02) !important;
 }
 
@@ -6695,10 +6703,21 @@ html, body {
   color: #4a5568 !important;
 }
 
+.apple-pure-white-bg .be-pillar-footer {
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: #99761e !important;
+  margin-top: auto !important;
+}
+
 .apple-pure-white-bg .card-num-badge {
   background: var(--dneg-grey-01) !important;
-  color: var(--dneg-grey-02) !important;
+  color: #6e6e73 !important;
   border: 1px solid var(--dneg-grey-03) !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  font-size: 0.78rem !important;
+  align-self: flex-start;
 }
 
 /* Contact Form Section (Light Theme) */
@@ -7772,6 +7791,78 @@ html, body {
 .footer-sys-load {
   color: #cca43b;
 }
+
+/* ==========================================================================
+   V2 DESIGN SYSTEM UPGRADES: HERO EYEBROW & TRUST CREDENTIALS RIBBON
+   ========================================================================== */
+.hero-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  margin-bottom: 18px;
+  border-radius: 100px;
+  background: rgba(204, 164, 59, 0.14);
+  border: 1px solid rgba(204, 164, 59, 0.65);
+  color: #cca43b;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-trust-ribbon {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 16px 26px;
+  border-radius: 16px;
+  background: rgba(14, 15, 22, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(204, 164, 59, 0.28);
+  text-align: left;
+}
+
+.trust-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.trust-kicker {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #cca43b;
+  text-transform: uppercase;
+}
+
+.trust-val {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .hero-trust-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 28px;
+    padding: 14px 18px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-trust-ribbon {
+    display: none;
+  }
+}
+
 
 
 
