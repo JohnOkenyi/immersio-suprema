@@ -2,9 +2,9 @@
    IMMERSIO SUPREMA - DNEG & DIGITAL DOMAIN INTERACTIVITY ENGINE
    ========================================================================== */
 
-let currentCategoryFilter = 'vfx'; // Default selected category
+let currentCategoryFilter = 'all'; // Default selected category
 
-let currentLanguage = 'fr';
+let currentLanguage = 'en';
 let frontSlateMesh, rightSlateMesh, backSlateMesh, leftSlateMesh;
 
 const translations = {
@@ -107,7 +107,7 @@ const translations = {
     award1_desc: "Notre équipe R&D a reçu un prix de l'Académie des arts et des sciences du cinéma pour nos outils de simulation anatomique et d'acteurs virtuels.",
     award2_title: "Prix d'excellence DevOps",
     award2_sub: "Application réussie des méthodologies cloud-natives",
-    award2_desc: "DNEG et Red Hat ont remporté le prix Computing DevOps Excellence pour l'orchestration fluide de fermes de rendu distribuées sur cloud privé hybride.",
+    award2_desc: "Orchestration fluide de fermes de rendu distribuées sur architectures cloud hybrides à l'échelle du studio.",
     news_kicker: "Dernières Actualités",
     news_title: "Expansion de l'IA chez Immersio & Fusion Metaphysic",
     news_desc: "Immersio Suprema a annoncé l'acquisition de Metaphysic pour accélérer le développement d'outils d'IA générative et de jumeaux numériques photoréalistes en temps réel.",
@@ -388,7 +388,7 @@ const translations = {
     award1_desc: "Our R&D team received a Technical Achievement Award from the Academy of Motion Picture Arts and Sciences for our custom anatomical simulation and virtual actor toolsets.",
     award2_title: "DevOps Excellence Award",
     award2_sub: "Successful application of cloud-native methodologies",
-    award2_desc: "DNEG and Red Hat won the Computing DevOps Excellence award for orchestrating distributed rendering farms seamlessly on private hybrid cloud architectures.",
+    award2_desc: "Orchestrating distributed rendering farms seamlessly across private hybrid cloud architectures at studio scale.",
     news_kicker: "Breaking Industry News",
     news_title: "Immersio AI Expansion & Metaphysic Integration",
     news_desc: "Immersio Suprema announced the acquisition of Metaphysic to accelerate the development of generative AI tools and photorealistic real-time digital twins.",
@@ -1473,10 +1473,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // initCyberHouseEngine();
   
   // Set default view on load (prevent initial scroll)
-  switchDivision('vfx', true);
+  switchDivision('all', true);
   selectTrainingTrack('track1');
   
-  const savedLang = localStorage.getItem('vfx_lang') || 'fr';
+  const savedLang = localStorage.getItem('vfx_lang') || 'en';
   setLanguage(savedLang);
 });
 
@@ -1765,7 +1765,7 @@ function initMosaicFilters() {
       if (searchInput) searchInput.value = '';
       if (searchInputMobile) searchInputMobile.value = '';
       checkboxes.forEach(cb => cb.checked = false);
-      switchDivision('vfx');
+      switchDivision('all', true);
     });
   }
   if (resetBtnMobile) {
@@ -1773,7 +1773,7 @@ function initMosaicFilters() {
       if (searchInput) searchInput.value = '';
       if (searchInputMobile) searchInputMobile.value = '';
       checkboxes.forEach(cb => cb.checked = false);
-      switchDivision('vfx');
+      switchDivision('all', true);
     });
   }
 }
@@ -1824,7 +1824,7 @@ function applyMosaicFilters() {
     const matchesTech = (activeTechs.length === 0 || activeTechs.includes(tech));
     
     if (matchesCategory && matchesSearch && matchesAvailability && matchesTech) {
-      card.style.display = 'block';
+      card.style.display = 'flex';
       setTimeout(() => {
         card.style.opacity = '1';
         card.style.transform = 'scale(1)';
